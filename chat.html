@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AI Chat</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="chat-page">
+
+  <div class="app-shell" id="appShell">
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <span class="sidebar-title">Chats</span>
+        <button class="icon-btn settings-btn" id="settingsBtn" title="Settings">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M19.14 12.94c.04-.3.06-.61.06-.94s-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96a6.9 6.9 0 0 0-1.62-.94l-.36-2.54a.48.48 0 0 0-.48-.41h-3.84a.48.48 0 0 0-.47.41l-.36 2.54a7.2 7.2 0 0 0-1.62.94l-2.39-.96a.48.48 0 0 0-.59.22L2.74 8.87a.47.47 0 0 0 .12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.36 1.04.67 1.62.94l.36 2.54c.06.24.28.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54a7.2 7.2 0 0 0 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32a.47.47 0 0 0-.12-.61l-2.01-1.58zM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2z"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- User info strip at bottom of sidebar -->
+      <div class="chat-list" id="chatList"></div>
+
+      <div class="sidebar-user" id="sidebarUser">
+        <div class="sidebar-user-avatar" id="sidebarUserAvatar">?</div>
+        <div class="sidebar-user-info">
+          <span class="sidebar-user-name" id="sidebarUserName">Loading…</span>
+          <span class="sidebar-user-email" id="sidebarUserEmail"></span>
+        </div>
+        <button class="icon-btn logout-btn" id="logoutBtn" title="Log out">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5-5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Main Chat -->
+    <div class="chat-wrapper">
+      <!-- Header -->
+      <div class="chat-header">
+        <button class="icon-btn sidebar-toggle-btn" id="sidebarToggle" title="Chat history">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/>
+          </svg>
+        </button>
+        <div class="avatar">
+          <span>AI</span>
+          <span class="status-dot"></span>
+        </div>
+        <div class="header-info">
+          <h2 id="chatHeaderTitle">New Chat</h2>
+          <p>AI Assistant</p>
+        </div>
+        <div class="header-actions">
+          <button class="icon-btn theme-toggle" id="themeToggle" title="Toggle dark/light mode">
+            <svg id="moonIcon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/>
+            </svg>
+            <svg id="sunIcon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="display:none">
+              <path d="M12 4a1 1 0 0 1 1 1V2a1 1 0 0 1-2 0v3a1 1 0 0 1 1-1zM12 20a1 1 0 0 1 1 1v-3a1 1 0 0 1-2 0v3a1 1 0 0 1 1-1zM4.22 5.64l1.42 1.42A1 1 0 1 1 4.22 8.48L2.81 7.06a1 1 0 1 1 1.41-1.42zM18.36 18.36l1.42 1.42a1 1 0 1 1-1.42 1.42l-1.42-1.42a1 1 0 1 1 1.42-1.42zM2 12a1 1 0 0 1 1-1H0a1 1 0 0 1 0 2h3a1 1 0 0 1-1-1zM20 12a1 1 0 0 1 1-1h3a1 1 0 0 1 0 2h-3a1 1 0 0 1-1-1zM5.64 18.36L4.22 19.78a1 1 0 1 1-1.42-1.42l1.42-1.42a1 1 0 1 1 1.42 1.42zM19.78 5.64l-1.42 1.42a1 1 0 1 1-1.42-1.42l1.42-1.42a1 1 0 1 1 1.42 1.42zM12 7a5 5 0 1 0 0 10A5 5 0 0 0 12 7z"/>
+            </svg>
+          </button>
+          <button class="icon-btn" title="More options">&#8942;</button>
+        </div>
+      </div>
+
+      <!-- Messages -->
+      <div class="chat-body" id="chatBody"></div>
+
+      <!-- Attachment preview strip -->
+      <div id="attachPreview" class="attach-preview"></div>
+
+      <!-- Input -->
+      <div class="chat-footer">
+        <input type="file" id="fileInput" multiple style="display:none" />
+        <button class="icon-btn attach-btn" id="attachBtn" title="Attach image or file">&#128206;</button>
+        <input
+          type="text"
+          id="messageInput"
+          placeholder="Ask me anything…"
+          autocomplete="off"
+        />
+        <button class="send-btn" id="sendBtn" title="Send">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Drag & drop overlay -->
+      <div id="dropOverlay" class="drop-overlay">
+        <span>Drop files here &#128206;</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
